@@ -105,9 +105,8 @@ object FocusPrefs {
     }
 
     fun isPremium(ctx: Context): Boolean {
-        val p = prefs(ctx)
-        if (!p.getBoolean(KEY_PREMIUM, false)) return false
-        return System.currentTimeMillis() - p.getLong(KEY_PREMIUM_CHECKED, 0L) < GRACE_MS
+        // Paywall removed: every feature is unlocked for everyone.
+        return true
     }
 
     // ---------------- Schedules (Premium) ----------------
