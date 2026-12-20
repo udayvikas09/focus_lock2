@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+:root {
+  --fl-bg: #0b1020;
+  --fl-surface: #121a2e;
+  --fl-surface-elevated: #18233d;
+  --fl-surface-subtle: #0d1426;
+  --fl-surface-hover: #1b2847;
+  --fl-border: rgba(255, 255, 255, 0.08);
+  --fl-border-strong: rgba(255, 255, 255, 0.16);
+  --fl-text: #f6f9fc;
+  --fl-text-muted: #9dabbf;
+  --fl-text-subtle: #7888a3;
+  --fl-accent: #34d399;
+  --fl-accent-2: #14b8a6;
+  --fl-accent-gradient: linear-gradient(135deg, #34d399 0%, #14b8a6 55%, #0d9488 100%);
+  --fl-on-accent: #03211a;
+  --fl-accent-soft: rgba(52, 211, 153, 0.12);
+  --fl-accent-soft-border: rgba(52, 211, 153, 0.36);
+  --fl-accent-soft-text: #6ee7b7;
+  --fl-ring-track: rgba(255, 255, 255, 0.07);
+  --fl-backdrop: rgba(4, 7, 16, 0.76);
+  --fl-gold-gradient: linear-gradient(
+    135deg,
+    rgba(253, 224, 71, 0.75) 0%,
+    rgba(245, 158, 11, 0.25) 48%,
+    rgba(217, 119, 6, 0.7) 100%
+  );
+  --fl-gold-text: #fde68a;
+  --fl-shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 16px 36px -8px rgba(0, 0, 0, 0.42);
+  --fl-glow-accent:
+    0 12px 34px -4px rgba(20, 184, 166, 0.42),
+    0 2px 10px rgba(52, 211, 153, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  --fl-glow-hero:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 0 90px -10px rgba(20, 184, 166, 0.24),
+    0 22px 54px -10px rgba(0, 0, 0, 0.48);
+  --fl-font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --fl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html,
+body {
+  background-color: var(--fl-bg);
+  color: var(--fl-text);
+  font-family: var(--fl-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 90% 48% at 50% -12%, rgba(20, 184, 166, 0.2), transparent 64%),
+    radial-gradient(ellipse 55% 40% at 92% 14%, rgba(52, 211, 153, 0.11), transparent 58%),
+    radial-gradient(ellipse 50% 45% at 6% 72%, rgba(56, 189, 248, 0.08), transparent 62%),
+    radial-gradient(ellipse 45% 35% at 88% 88%, rgba(245, 158, 11, 0.06), transparent 60%);
+  background-attachment: fixed;
+}
+
+.font-mono-tabular {
+  font-family: var(--fl-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.fl-card {
+  background: linear-gradient(180deg, rgba(24, 34, 59, 0.82) 0%, rgba(18, 26, 46, 0.92) 100%);
+  border: 1px solid var(--fl-border);
+  box-shadow: var(--fl-shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.fl-card-interactive {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.fl-card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.fl-btn-accent {
+  position: relative;
+  overflow: hidden;
+  background-image: var(--fl-accent-gradient);
+  color: var(--fl-on-accent);
+  box-shadow: var(--fl-glow-accent);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fl-btn-accent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.fl-btn-accent:hover::after {
+  transform: translateX(120%);
+}
+
+.fl-btn-accent:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 40px -4px rgba(20, 184, 166, 0.52),
+    0 4px 14px rgba(52, 211, 153, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.fl-btn-accent:active {
+  transform: scale(0.975);
+}
+
+.fl-press {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.fl-press:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+@keyframes fl-ring-pulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+.fl-pulse-ring {
+  animation: fl-ring-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes fl-bar-wave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.fl-wave-bar {
+  transform-origin: bottom;
+  animation: fl-bar-wave 1.1s ease-in-out infinite;
+}
+
+@keyframes fl-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fl-pop-in {
+  animation: fl-pop-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Remove default number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Subtle dark scrollbar */
+.fl-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.fl-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fl-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
