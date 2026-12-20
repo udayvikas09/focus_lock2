@@ -32,7 +32,6 @@ const KEY_SCHEDULES = `${KEY_PREFIX}schedules`;
 const KEY_PREMIUM = `${KEY_PREFIX}premium`;
 const KEY_PREMIUM_CHECKED = `${KEY_PREFIX}premium_checked_ms`;
 const KEY_PERMS = `${KEY_PREFIX}permissions`;
-const GRACE_MS = 3 * 24 * 60 * 60 * 1000; // works offline for 3 days
 
 export interface PermissionState {
   accessibility: boolean;
@@ -336,8 +335,8 @@ export const FocusPrefs = {
   },
 
   isPremium(): boolean {
-    if (getString(KEY_PREMIUM, 'false') !== 'true') return false;
-    return Date.now() - getLong(KEY_PREMIUM_CHECKED, 0) < GRACE_MS;
+    // Paywall removed: every feature is unlocked for everyone.
+    return true;
   },
 
   // ---------------- Schedules (Premium) ----------------
